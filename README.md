@@ -1,75 +1,78 @@
-# React + TypeScript + Vite
+# Личный кабинет пользователя
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Учебное приложение на React, TypeScript и Vite. Показывает профиль пользователя, информацию о подписке и список устройств. Данные профиля и подписки заданы локально; сервер, авторизация и платежи не используются.
 
-Currently, two official plugins are available:
+Репозиторий: https://github.com/no13exit/user-dashboard
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Возможности
 
-## React Compiler
+- Профиль: имя и электронная почта.
+- Подписка: статус из `isActive`, дата окончания и количество календарных дней до неё. Для текущей и прошедшей даты выводятся отдельные сообщения.
+- Переключение даты между `ДД.ММ.ГГГГ` и `ММ/ДД/ГГГГ`.
+- Добавление устройств с названием и типом, переименование с сохранением или отменой, удаление по ID.
+- Проверка названия через `trim()`: пустые строки и пробелы не принимаются.
+- Поиск по части названия без учёта регистра, общий счётчик и число совпадений.
+- Сохранение устройств в `localStorage` с проверкой структуры данных и уникальности ID.
+- Адаптивная сетка карточек и подписи полей формы.
+- Общие настройки через singleton на основе замыкания.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Запуск
 
-## Expanding the ESLint configuration
+Нужны Node.js и npm. Сборка проверена с Node.js 26.4.0 и npm 11.17.0.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+git clone https://github.com/no13exit/user-dashboard.git
+cd user-dashboard
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Откройте адрес, указанный Vite в терминале. Оставьте сервер запущенным во время работы. Для завершения нажмите `Ctrl+C`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Команды проверки
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm run build
+npm run lint
+npm run preview
 ```
+
+`build` проверяет TypeScript и создаёт сборку в `dist`. `lint` запускает ESLint. `preview` позволяет проверить уже созданную сборку локально; сначала выполните `build`.
+
+Постоянный набор автотестов и команда `npm test` пока не настроены. Браузерные проверки выполняются вручную.
+
+## Устройство проекта
+
+- `src/App.tsx` — общий список устройств, загрузка, сохранение и обработчики изменений.
+- `src/components` — профиль, подписка, список, карточка устройства и форма добавления. Поля форм и поисковый запрос хранятся локально в компонентах.
+- `src/types/index.ts` — типы `User`, `Subscription`, `Device`.
+- `src/data/index.ts` — исходные данные. Дата подписки задаётся строкой `YYYY-MM-DD`.
+- `src/settings.ts` — `getSettings()`: замыкание хранит один неизменяемый объект с ключом хранилища и начальной локалью даты.
+- `src/index.css` — стили и адаптивная сетка.
+- `PLAN.md` — этапы и результаты проверок.
+
+## Хранение данных и даты
+
+Устройства сохраняются под ключом `user-dashboard-devices` в браузере отдельно для каждого origin: протокола, хоста и порта. `localhost` и `127.0.0.1` имеют разные хранилища. Пустой массив сохраняется как пустой список. Если JSON повреждён, структура неверна или ID повторяются, приложение возвращается к исходным устройствам и сохраняет их. При недоступном хранилище приложение продолжает работать, но изменения могут потеряться после перезагрузки; предупреждение выводится в консоль.
+
+Для сброса удалите только ключ `user-dashboard-devices` в DevTools → Application → Local Storage и обновите страницу. Это сбросит добавленные устройства.
+
+Статус подписки определяется только `isActive`, независимо от даты. Остаток срока считается по календарной дате браузера при рендере; отдельного таймера для обновления в полночь нет. Выбранный формат даты и поисковый запрос после перезагрузки сбрасываются.
+
+## Ручная проверка перед сдачей
+
+1. Добавить устройство; убедиться, что форма сбросилась, а счётчик увеличился.
+2. Попробовать пустое название и пробелы при добавлении и переименовании — должна появиться ошибка.
+3. Проверить сохранение и отмену переименования, затем поиск по части названия, регистру и запросу без совпадений.
+4. Перезагрузить страницу: устройства должны сохраниться. Удалить все устройства и снова перезагрузить: список должен остаться пустым.
+5. На тестовых данных заменить значение ключа хранилища на `broken` и перезагрузить: должны восстановиться исходные устройства.
+6. В `src/data/index.ts` временно проверить будущую, сегодняшнюю и прошедшую дату, оба значения `isActive` и переключение формата. Затем вернуть исходные данные.
+7. Проверить узкое окно и управление полями и кнопками с клавиатуры.
+
+## Возможные улучшения
+
+После согласования: постоянные автоматические тесты, сохранение выбранного формата даты, синхронизация устройств между вкладками и обновление остатка срока в полночь.
+
+## Автор
+
+Учебный проект [no13exit](https://github.com/no13exit). Разработка выполнялась с помощью Codex.

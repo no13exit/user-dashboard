@@ -31,12 +31,17 @@ Implementation reviewed; build and lint passed. No test script is configured. De
 - [x] Show days until subscription expiry or expired message; keep original status semantics (build, lint and 8 component checks passed; browser checks confirmed by the student).
 - [x] Implement settings singleton using a closure (shared settings used by App and SubscriptionInfo; build, lint and singleton checks passed).
 - [x] Student browser regression check after settings extraction: date formatting and device persistence.
-- [ ] Add a UI button to switch the date format (implemented; awaiting student browser checks).
+- [x] Add a UI button to switch the date format (browser checks confirmed by the student).
 
 ## 5. Delivery
-- [ ] Review code and remove unused imports/files; run build, lint and available tests; manually verify behavior.
-- [ ] Update README with purpose, stack, install/run commands, implemented features and future improvements; contributors if applicable.
-- [ ] Review git diff and commit/push only with student approval; prepare repository link and short submission summary.
+- [x] Review code and unused imports/files; build, lint and diff checks passed. No unused source files found; no configured test script.
+- [ ] Student final browser verification using the README checklist, including invalid localStorage data recovery.
+- [x] Update README with purpose, stack, install/run commands, implemented features, limitations, manual checks, future improvements and author information.
+- [x] Review git diff and prepare repository link and submission summary.
+- [ ] Commit/push only with explicit student approval (not performed by the agent).
+
+Repository: https://github.com/no13exit/user-dashboard
+Submission summary: React + TypeScript dashboard with typed components, subscription status and dates, device CRUD and search, validated localStorage persistence, and closure-based shared settings.
 
 ## Workflow
 For each stage: inspect existing code, explain intended changes, implement only the agreed task, run relevant checks, summarize diff and actual check results, mark verified items complete, then stop for review. Do not add a backend, registration, authentication or payments.
