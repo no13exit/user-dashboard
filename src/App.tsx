@@ -1,9 +1,23 @@
+﻿import { useState } from 'react'
+import { DeviceForm } from './components/DeviceForm'
 import { DeviceList } from './components/DeviceList'
 import { SubscriptionInfo } from './components/SubscriptionInfo'
 import { UserInfo } from './components/UserInfo'
 import { initialDevices, subscription, user } from './data'
+import type { Device } from './types'
 
 function App() {
+  const [devices, setDevices] = useState<Device[]>(initialDevices)
+
+  function addDevice(name: string, type: string) {
+    const device: Device = { id: crypto.randomUUID(), name, type }
+    setDevices((currentDevices) => [...currentDevices, device])
+  }
+
+  function deleteDevice(id: string) {
+    setDevices((currentDevices) => currentDevices.filter((device) => device.id !== id))
+  }
+
   return (
     <main>
       <h1>Мой личный кабинет</h1>
@@ -11,7 +25,8 @@ function App() {
         <UserInfo user={user} />
         <SubscriptionInfo subscription={subscription} />
       </div>
-      <DeviceList devices={initialDevices} />
+      <DeviceForm onAddDevice={addDevice} />
+      <DeviceList devices={devices} onDeleteDevice={deleteDevice} />
     </main>
   )
 }

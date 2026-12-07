@@ -49,3 +49,32 @@ dd:last-child { margin-bottom: 0; }
   .profile-grid, .device-list { grid-template-columns: 1fr; }
   main { padding: 16px; }
 }
+
+.device-form-section { margin-top: 32px; }
+.device-form { display: grid; gap: 8px; }
+input, select, button { font: inherit; }
+input, select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #526179;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+}
+button {
+  justify-self: start;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #243247;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #3b506e; }
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 3px solid #2869bf;
+  outline-offset: 3px;
+}
+.form-error { margin: 0; color: #a51e2c; }
