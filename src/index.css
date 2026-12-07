@@ -1,14 +1,51 @@
-﻿:root {
+:root {
   font-family: system-ui, sans-serif;
   line-height: 1.5;
-  color: #222;
-  background-color: #fff;
+  color: #243247;
+  background-color: #f3f5f8;
 }
 
-body {
-  margin: 0;
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 960px; margin: 0 auto; padding: 24px; }
+h1 { margin: 0 0 24px; font-size: clamp(1.75rem, 5vw, 2.25rem); }
+h2, h3 { margin: 0 0 12px; }
+p { margin: 8px 0 0; }
+
+.profile-grid, .device-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-main {
+.card {
+  height: 100%;
   padding: 24px;
+  border: 1px solid #dce2eb;
+  border-radius: 12px;
+  background-color: #fff;
+  overflow-wrap: anywhere;
+}
+
+dl { margin: 0; }
+dt { color: #526179; }
+dd { margin: 4px 0 16px; }
+dd:last-child { margin-bottom: 0; }
+
+.status {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background-color: #e9edf2;
+  font-weight: 600;
+}
+
+.status-active { color: #17613b; background-color: #e1f4e9; }
+.devices { margin-top: 32px; }
+.device-list { padding: 0; margin: 16px 0 0; list-style: none; }
+
+@media (max-width: 600px) {
+  .profile-grid, .device-list { grid-template-columns: 1fr; }
+  main { padding: 16px; }
 }

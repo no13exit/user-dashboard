@@ -6,14 +6,14 @@ Stack: React, TypeScript, Vite, CSS. Homework deadline: 31 December 2026. Work o
 - [x] Create GitHub repository.
 - [x] Initialize Vite React TypeScript template (reported by student).
 - [x] Add AGENTS.md.
-- [ ] Clean starter App.tsx and unused demo assets/styles; preserve working entry point. Render a main element with heading «Мой личный кабинет». Verify build and browser rendering.
+- [x] Clean starter App.tsx and unused demo assets/styles; preserve working entry point. Render a main element with heading «Мой личный кабинет». Verify build and browser rendering (checked by student).
 
 ## 2. Static dashboard
-- [ ] Define User, Subscription and Device types in src/types; prepare initial data in src/data. Device has id, name and type; subscription has isActive and expiresAt.
-- [ ] UserInfo: name and email via typed props.
-- [ ] SubscriptionInfo: active/inactive label based on isActive; display expiry date. Do not derive status from date in the mandatory version.
-- [ ] DeviceList and DeviceCard: typed props, map with stable keys, device name/type, count derived from array length.
-- [ ] Add readable CSS, spacing and cards. Verify static requirements.
+- [x] Define User, Subscription and Device types in src/types; prepare initial data in src/data. Device has id, name and type; subscription has isActive and expiresAt.
+- [x] UserInfo: name and email via typed props.
+- [x] SubscriptionInfo: active/inactive label based on isActive; display expiry date. Do not derive status from date in the mandatory version.
+- [x] DeviceList and DeviceCard: typed props, map with stable keys, device name/type, count derived from array length.
+- [x] Add readable CSS, spacing and cards. Verify static requirements (code review, build and lint passed; browser appearance not checked by agent).
 
 ## 3. Interactivity
 - [ ] Store devices in App with useState; keep form fields local to DeviceForm.
