@@ -1,0 +1,38 @@
+# User Dashboard — implementation plan
+
+Stack: React, TypeScript, Vite, CSS. Homework deadline: 31 December 2026. Work on one stage at a time, following AGENTS.md. Mandatory requirements come before optional features.
+
+## 1. Setup and cleanup
+- [x] Create GitHub repository.
+- [x] Initialize Vite React TypeScript template (reported by student).
+- [x] Add AGENTS.md.
+- [ ] Clean starter App.tsx and unused demo assets/styles; preserve working entry point. Render a main element with heading «Мой личный кабинет». Verify build and browser rendering.
+
+## 2. Static dashboard
+- [ ] Define User, Subscription and Device types in src/types; prepare initial data in src/data. Device has id, name and type; subscription has isActive and expiresAt.
+- [ ] UserInfo: name and email via typed props.
+- [ ] SubscriptionInfo: active/inactive label based on isActive; display expiry date. Do not derive status from date in the mandatory version.
+- [ ] DeviceList and DeviceCard: typed props, map with stable keys, device name/type, count derived from array length.
+- [ ] Add readable CSS, spacing and cards. Verify static requirements.
+
+## 3. Interactivity
+- [ ] Store devices in App with useState; keep form fields local to DeviceForm.
+- [ ] Add device form with name and type, unique ID and reset after successful addition.
+- [ ] Validate name using trim(); reject empty/whitespace input and show «Введите название устройства.»
+- [ ] Delete device by ID using filter(); verify count and empty-list message «У вас пока нет добавленных устройств.»
+- [ ] Verify mandatory features in browser and run build/lint; agree on test tooling before adding dependencies.
+
+## 4. Optional extensions (one at a time, after approval)
+- [ ] Edit device name with validation.
+- [ ] Search devices by name.
+- [ ] Persist devices in localStorage; handle invalid stored data safely.
+- [ ] Show days until subscription expiry or expired message; keep original status semantics unless agreed otherwise.
+- [ ] Implement settings singleton using a closure.
+
+## 5. Delivery
+- [ ] Review code and remove unused imports/files; run build, lint and available tests; manually verify behavior.
+- [ ] Update README with purpose, stack, install/run commands, implemented features and future improvements; contributors if applicable.
+- [ ] Review git diff and commit/push only with student approval; prepare repository link and short submission summary.
+
+## Workflow
+For each stage: inspect existing code, explain intended changes, implement only the agreed task, run relevant checks, summarize diff and actual check results, mark verified items complete, then stop for review. Do not add a backend, registration, authentication or payments.
