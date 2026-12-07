@@ -28,8 +28,10 @@ Implementation reviewed; build and lint passed. No test script is configured. De
 - [x] Edit device name with validation (browser checks confirmed by the student).
 - [x] Search devices by name (browser checks confirmed by the student).
 - [ ] Persist devices in localStorage; handle invalid stored data safely (build, lint and 12 loader checks passed; awaiting student browser checks).
-- [ ] Show days until subscription expiry or expired message; keep original status semantics (implemented; build, lint and 8 component checks passed; awaiting student browser checks).
-- [ ] Implement settings singleton using a closure.
+- [x] Show days until subscription expiry or expired message; keep original status semantics (build, lint and 8 component checks passed; browser checks confirmed by the student).
+- [x] Implement settings singleton using a closure (shared settings used by App and SubscriptionInfo; build, lint and singleton checks passed).
+- [x] Student browser regression check after settings extraction: date formatting and device persistence.
+- [ ] Add a UI button to switch the date format (implemented; awaiting student browser checks).
 
 ## 5. Delivery
 - [ ] Review code and remove unused imports/files; run build, lint and available tests; manually verify behavior.

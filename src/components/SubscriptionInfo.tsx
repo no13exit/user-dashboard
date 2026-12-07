@@ -1,13 +1,19 @@
+import { useState } from 'react'
 import type { Subscription } from '../types'
+import { getSettings } from '../settings'
 
 type SubscriptionInfoProps = {
   subscription: Subscription
 }
 
 export function SubscriptionInfo({ subscription }: SubscriptionInfoProps) {
+  const [dateLocale, setDateLocale] = useState(() => getSettings().dateLocale)
   const expiresAt = new Date(subscription.expiresAt)
-  const expiryDate = expiresAt.toLocaleDateString('ru-RU', {
+  const expiryDate = expiresAt.toLocaleDateString(dateLocale, {
     timeZone: 'UTC',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
   })
 
   const today = new Date()
@@ -37,6 +43,12 @@ export function SubscriptionInfo({ subscription }: SubscriptionInfoProps) {
         Дата окончания: <time dateTime={subscription.expiresAt}>{expiryDate}</time>
       </p>
       <p>{expiryMessage}</p>
+      <button
+        type="button"
+        onClick={() => setDateLocale((currentLocale) => currentLocale === 'ru-RU' ? 'en-US' : 'ru-RU')}
+      >
+        {dateLocale === 'ru-RU' ? 'Формат даты: ММ/ДД/ГГГГ' : 'Формат даты: ДД.ММ.ГГГГ'}
+      </button>
     </section>
   )
 }

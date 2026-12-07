@@ -5,8 +5,9 @@ import { SubscriptionInfo } from './components/SubscriptionInfo'
 import { UserInfo } from './components/UserInfo'
 import { initialDevices, subscription, user } from './data'
 import type { Device } from './types'
+import { getSettings } from './settings'
 
-const devicesStorageKey = 'user-dashboard-devices'
+const { devicesStorageKey } = getSettings()
 
 function loadDevices(): Device[] {
   try {
