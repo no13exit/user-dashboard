@@ -25,8 +25,8 @@ Stack: React, TypeScript, Vite, CSS. Homework deadline: 31 December 2026. Work o
 Implementation reviewed; build and lint passed. No test script is configured. Deletion, derived count and empty-list message are implemented. The student confirmed browser checks and code review for stage 3.
 
 ## 4. Optional extensions (one at a time, after approval)
-- [ ] Edit device name with validation (implemented; awaiting student browser checks).
-- [ ] Search devices by name.
+- [x] Edit device name with validation (browser checks confirmed by the student).
+- [ ] Search devices by name (implemented; awaiting student browser checks).
 - [ ] Persist devices in localStorage; handle invalid stored data safely.
 - [ ] Show days until subscription expiry or expired message; keep original status semantics unless agreed otherwise.
 - [ ] Implement settings singleton using a closure.
