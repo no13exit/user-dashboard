@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react'
-import type { FormEvent } from 'react'
+import type { SubmitEvent } from 'react'
 
 type DeviceFormProps = {
   onAddDevice: (name: string, type: string) => void
@@ -10,7 +10,7 @@ export function DeviceForm({ onAddDevice }: DeviceFormProps) {
   const [type, setType] = useState('Ноутбук')
   const [error, setError] = useState('')
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const trimmedName = name.trim()
     if (!trimmedName) {

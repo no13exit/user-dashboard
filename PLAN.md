@@ -19,13 +19,13 @@ Stack: React, TypeScript, Vite, CSS. Homework deadline: 31 December 2026. Work o
 - [x] Store devices in App with useState; keep form fields local to DeviceForm.
 - [x] Add device form with name and type, unique ID and reset after successful addition.
 - [x] Validate name using trim(); reject empty/whitespace input and show «Введите название устройства.»
-- [ ] Delete device by ID using filter(); verify count and empty-list message «У вас пока нет добавленных устройств.»
-- [ ] Verify mandatory features in browser and run build/lint; agree on test tooling before adding dependencies.
+- [x] Delete device by ID using filter(); verify count and empty-list message «У вас пока нет добавленных устройств.»
+- [x] Verify mandatory features in browser and run build/lint; agree on test tooling before adding dependencies.
 
-Implementation reviewed; build and lint passed. No test script is configured. Deletion, derived count and empty-list message are implemented. Browser checks are performed by the student; awaiting confirmation of addition, form reset, empty/whitespace validation, deletion and empty-list state.
+Implementation reviewed; build and lint passed. No test script is configured. Deletion, derived count and empty-list message are implemented. The student confirmed browser checks and code review for stage 3.
 
 ## 4. Optional extensions (one at a time, after approval)
-- [ ] Edit device name with validation.
+- [ ] Edit device name with validation (implemented; awaiting student browser checks).
 - [ ] Search devices by name.
 - [ ] Persist devices in localStorage; handle invalid stored data safely.
 - [ ] Show days until subscription expiry or expired message; keep original status semantics unless agreed otherwise.

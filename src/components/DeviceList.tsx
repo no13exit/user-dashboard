@@ -4,9 +4,10 @@ import { DeviceCard } from './DeviceCard'
 type DeviceListProps = {
   devices: Device[]
   onDeleteDevice: (id: string) => void
+  onRenameDevice: (id: string, name: string) => void
 }
 
-export function DeviceList({ devices, onDeleteDevice }: DeviceListProps) {
+export function DeviceList({ devices, onDeleteDevice, onRenameDevice }: DeviceListProps) {
   return (
     <section className="devices">
       <h2>Мои устройства</h2>
@@ -17,7 +18,7 @@ export function DeviceList({ devices, onDeleteDevice }: DeviceListProps) {
         <ul className="device-list">
           {devices.map((device) => (
             <li key={device.id}>
-              <DeviceCard device={device} onDeleteDevice={onDeleteDevice} />
+              <DeviceCard device={device} onDeleteDevice={onDeleteDevice} onRenameDevice={onRenameDevice} />
             </li>
           ))}
         </ul>

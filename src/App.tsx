@@ -18,6 +18,12 @@ function App() {
     setDevices((currentDevices) => currentDevices.filter((device) => device.id !== id))
   }
 
+  function renameDevice(id: string, name: string) {
+    setDevices((currentDevices) => currentDevices.map((device) => (
+      device.id === id ? { ...device, name } : device
+    )))
+  }
+
   return (
     <main>
       <h1>Мой личный кабинет</h1>
@@ -26,7 +32,7 @@ function App() {
         <SubscriptionInfo subscription={subscription} />
       </div>
       <DeviceForm onAddDevice={addDevice} />
-      <DeviceList devices={devices} onDeleteDevice={deleteDevice} />
+      <DeviceList devices={devices} onDeleteDevice={deleteDevice} onRenameDevice={renameDevice} />
     </main>
   )
 }
