@@ -1,4 +1,4 @@
-﻿# User Dashboard — implementation plan
+# User Dashboard — implementation plan
 
 Stack: React, TypeScript, Vite, CSS. Homework deadline: 31 December 2026. Work on one stage at a time, following AGENTS.md. Mandatory requirements come before optional features.
 
@@ -26,8 +26,8 @@ Implementation reviewed; build and lint passed. No test script is configured. De
 
 ## 4. Optional extensions (one at a time, after approval)
 - [x] Edit device name with validation (browser checks confirmed by the student).
-- [ ] Search devices by name (implemented; awaiting student browser checks).
-- [ ] Persist devices in localStorage; handle invalid stored data safely.
+- [x] Search devices by name (browser checks confirmed by the student).
+- [ ] Persist devices in localStorage; handle invalid stored data safely (build, lint and 12 loader checks passed; awaiting student browser checks).
 - [ ] Show days until subscription expiry or expired message; keep original status semantics unless agreed otherwise.
 - [ ] Implement settings singleton using a closure.
 

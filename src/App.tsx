@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { DeviceForm } from './components/DeviceForm'
 import { DeviceList } from './components/DeviceList'
 import { SubscriptionInfo } from './components/SubscriptionInfo'
@@ -6,8 +6,45 @@ import { UserInfo } from './components/UserInfo'
 import { initialDevices, subscription, user } from './data'
 import type { Device } from './types'
 
+const devicesStorageKey = 'user-dashboard-devices'
+
+function loadDevices(): Device[] {
+  try {
+    const storedDevices = localStorage.getItem(devicesStorageKey)
+    if (storedDevices === null) return initialDevices
+
+    const parsedDevices: unknown = JSON.parse(storedDevices)
+    if (!Array.isArray(parsedDevices)) return initialDevices
+
+    const devices: Device[] = []
+    for (const item of parsedDevices) {
+      if (
+        typeof item !== 'object' || item === null ||
+        typeof item.id !== 'string' || !item.id.trim() ||
+        typeof item.name !== 'string' || !item.name.trim() ||
+        typeof item.type !== 'string' || !item.type.trim() ||
+        devices.some((device) => device.id === item.id)
+      ) {
+        return initialDevices
+      }
+      devices.push({ id: item.id, name: item.name.trim(), type: item.type.trim() })
+    }
+    return devices
+  } catch {
+    return initialDevices
+  }
+}
+
 function App() {
-  const [devices, setDevices] = useState<Device[]>(initialDevices)
+  const [devices, setDevices] = useState<Device[]>(loadDevices)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(devicesStorageKey, JSON.stringify(devices))
+    } catch {
+      console.warn('Не удалось сохранить устройства. После перезагрузки изменения могут потеряться.')
+    }
+  }, [devices])
 
   function addDevice(name: string, type: string) {
     const device: Device = { id: crypto.randomUUID(), name, type }
