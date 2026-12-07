@@ -1,13 +1,36 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Subscription } from '../types'
 import { getSettings } from '../settings'
+import type { DateLocale } from '../settings'
 
 type SubscriptionInfoProps = {
   subscription: Subscription
 }
 
+const { dateLocale: defaultDateLocale, dateLocaleStorageKey } = getSettings()
+
+function loadDateLocale(): DateLocale {
+  try {
+    const storedLocale = localStorage.getItem(dateLocaleStorageKey)
+    if (storedLocale === 'ru-RU' || storedLocale === 'en-US') {
+      return storedLocale
+    }
+  } catch {
+    return defaultDateLocale
+  }
+  return defaultDateLocale
+}
+
 export function SubscriptionInfo({ subscription }: SubscriptionInfoProps) {
-  const [dateLocale, setDateLocale] = useState(() => getSettings().dateLocale)
+  const [dateLocale, setDateLocale] = useState<DateLocale>(loadDateLocale)
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(dateLocaleStorageKey, dateLocale)
+    } catch {
+      console.warn('Не удалось сохранить формат даты. После перезагрузки выбор может сброситься.')
+    }
+  }, [dateLocale])
   const expiresAt = new Date(subscription.expiresAt)
   const expiryDate = expiresAt.toLocaleDateString(dateLocale, {
     timeZone: 'UTC',

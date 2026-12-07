@@ -33,6 +33,8 @@ Implementation reviewed; build and lint passed. No test script is configured. De
 - [x] Student browser regression check after settings extraction: date formatting and device persistence.
 - [x] Add a UI button to switch the date format (browser checks confirmed by the student).
 
+- [ ] Persist the selected date format in localStorage (build, lint and 8 loader checks passed; awaiting student browser checks).
+
 ## 5. Delivery
 - [x] Review code and unused imports/files; build, lint and diff checks passed. No unused source files found; no configured test script.
 - [ ] Student final browser verification using the README checklist, including invalid localStorage data recovery.
